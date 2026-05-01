@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: 0.5rem;
+}
+
+/* ─── Light Theme ─────────────────────────────────────────── */
+:root {
+  --background: oklch(0.98 0 0);
+  --foreground: oklch(0.15 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 240);
+  --primary: oklch(0.55 0.18 195);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.55 0.2 255);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.94 0.005 240);
+  --muted-foreground: oklch(0.5 0.02 240);
+  --accent: oklch(0.55 0.18 195);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.01 240);
+  --input: oklch(0.92 0.01 240);
+  --ring: oklch(0.55 0.18 195);
+}
+
+/* ─── Dark Theme ──────────────────────────────────────────── */
+.dark {
+  --background: oklch(0.14 0.02 240);
+  --foreground: oklch(0.92 0.005 240);
+  --card: oklch(0.19 0.025 240);
+  --card-foreground: oklch(0.92 0.005 240);
+  --popover: oklch(0.19 0.025 240);
+  --popover-foreground: oklch(0.92 0.005 240);
+  --primary: oklch(0.72 0.18 195);
+  --primary-foreground: oklch(0.14 0.02 240);
+  --secondary: oklch(0.65 0.2 255);
+  --secondary-foreground: oklch(0.92 0.005 240);
+  --muted: oklch(0.28 0.02 240);
+  --muted-foreground: oklch(0.62 0.01 240);
+  --accent: oklch(0.72 0.18 195);
+  --accent-foreground: oklch(0.14 0.02 240);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.92 0.005 240);
+  --border: oklch(0.25 0.02 240);
+  --input: oklch(0.25 0.02 240);
+  --ring: oklch(0.72 0.18 195);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .bg-gradient-accent {
+    background-image: linear-gradient(135deg, oklch(0.72 0.18 195) 0%, oklch(0.65 0.2 255) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, oklch(0.72 0.18 195) 0%, oklch(0.65 0.2 255) 100%);
+  }
+
+  .smooth-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(0.72 0.18 195 / 0.3);
+  }
+
+  .glow-cyan-lg {
+    box-shadow: 0 0 40px oklch(0.72 0.18 195 / 0.2);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Visual Enhancement Utilities ───────────────────────── */
+@layer utilities {
+  .bg-accent\/8 {
+    background-color: hsl(var(--accent) / 0.08);
+  }
+  .bg-secondary\/8 {
+    background-color: hsl(var(--secondary) / 0.08);
+  }
+  .bg-emerald-500\/6 {
+    background-color: rgb(16 185 129 / 0.06);
+  }
+  .shadow-accent\/15 {
+    --tw-shadow-color: hsl(var(--accent) / 0.15);
+    --tw-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+  .shadow-secondary\/15 {
+    --tw-shadow-color: hsl(var(--secondary) / 0.15);
+  }
+  .shadow-emerald-500\/15 {
+    --tw-shadow-color: rgb(16 185 129 / 0.15);
+  }
+  .shadow-accent\/20 {
+    --tw-shadow-color: hsl(var(--accent) / 0.2);
+  }
+  .shadow-accent\/25 {
+    --tw-shadow-color: hsl(var(--accent) / 0.25);
+  }
+  .shadow-secondary\/20 {
+    --tw-shadow-color: hsl(var(--secondary) / 0.2);
+  }
+  .shadow-emerald-500\/20 {
+    --tw-shadow-color: rgb(16 185 129 / 0.2);
+  }
+}
+
+/* ─── Animated gradient border ───────────────────────────── */
+@layer components {
+  .animated-border {
+    position: relative;
+  }
+  .animated-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--secondary)), hsl(var(--accent)));
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .animated-border:hover::before {
+    opacity: 1;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Shimmer effect */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.1), transparent);
+    animation: shimmerMove 2.5s ease-in-out infinite;
+  }
+  @keyframes shimmerMove {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  /* Pulse ring */
+  .pulse-ring {
+    animation: pulseRing 2s ease-out infinite;
+  }
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+}
